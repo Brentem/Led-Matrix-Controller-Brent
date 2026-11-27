@@ -9,8 +9,8 @@ extern "C"
 
 #define BAUDRATE 9600
 
-#define CLK  8
-#define OE   9
+#define CLK 8
+#define OE  9
 #define LAT 10
 #define A   A0
 #define B   A1
@@ -19,18 +19,19 @@ extern "C"
 IOFunction function
 {
   .pinModePtr = pinMode,
-  .digitalWritePtr = myDigitalWrite
+  .digitalWritePtr = myDigitalWrite,
+  .setColorPins = SetColorPins
 };
 
 RowPinLayout rowLayout
 {
   .clk = CLK,
-  .r1 = 2,
-  .g1 = 3,
-  .b1 = 4,
-  .r2 = 5,
-  .g2 = 6,
-  .b2 = 7
+  .r1 = 47,
+  .g1 = 46,
+  .b1 = 45,
+  .r2 = 44,
+  .g2 = 43,
+  .b2 = 42
 };
 
 MatrixPinLayout matrixLayout
