@@ -39,6 +39,8 @@ SimpleMatrixDrawer::SimpleMatrixDrawer(SimpleRowDrawer& rowDrawer, MatrixTimer& 
     signalCounter = 0;
     address = 0;
     addressSet = false;
+    addressCapped = false;
+    signalsStopped = false;
 }
 
 void SimpleMatrixDrawer::Setup()
@@ -90,6 +92,7 @@ void SimpleMatrixDrawer::Draw()
         if(address > 7)
         {
             address = 0;
+            addressCapped = true;
         }
     }
 
@@ -100,6 +103,19 @@ void SimpleMatrixDrawer::Draw()
         setOE_Latch();
     }
 }
+
+bool SimpleMatrixDrawer::DrawFinished()
+{
+    bool drawfinished = addressCapped && signalsStopped;
+    if(drawfinished)
+    {
+        addressCapped = false;
+        signalsStopped = false;
+    }
+
+    return drawfinished;
+}
+
 
 void SimpleMatrixDrawer::setAddress()
 {
@@ -152,5 +168,6 @@ void SimpleMatrixDrawer::setOE_Latch()
         signalEnable = false;
         drawEnable = true;
         addressSet = false;
+        signalsStopped = true;
     }
 }

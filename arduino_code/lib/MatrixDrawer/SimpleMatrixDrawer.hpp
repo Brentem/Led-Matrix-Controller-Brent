@@ -28,6 +28,8 @@ class SimpleMatrixDrawer
 
         uint8_t address;
         bool addressSet;
+        bool addressCapped;
+        bool signalsStopped;
 
         void(*pinMode)(uint8_t, uint8_t);
         void(*digitalWrite)(uint8_t, uint8_t);
@@ -42,4 +44,5 @@ class SimpleMatrixDrawer
         void Setup();
         void TempFunction();
         void Draw();
+        bool DrawFinished();
 };

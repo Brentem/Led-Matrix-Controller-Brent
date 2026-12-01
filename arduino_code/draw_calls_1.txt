@@ -1,0 +1,123 @@
+1 - Draw Calls in second: 21024
+2 - Draw Calls in second: 21009
+3 - Draw Calls in second: 20988
+4 - Draw Calls in second: 21010
+5 - Draw Calls in second: 20987
+6 - Draw Calls in second: 21010
+7 - Draw Calls in second: 20988
+8 - Draw Calls in second: 21008
+9 - Draw Calls in second: 21009
+10 - Draw Calls in second: 20988
+11 - Draw Calls in second: 21009
+12 - Draw Calls in second: 20986
+13 - Draw Calls in second: 21009
+14 - Draw Calls in second: 20986
+15 - Draw Calls in second: 21009
+16 - Draw Calls in second: 20986
+17 - Draw Calls in second: 21009
+18 - Draw Calls in second: 21008
+19 - Draw Calls in second: 20987
+20 - Draw Calls in second: 21009
+21 - Draw Calls in second: 20986
+22 - Draw Calls in second: 21009
+23 - Draw Calls in second: 20986
+24 - Draw Calls in second: 21009
+25 - Draw Calls in second: 21007
+26 - Draw Calls in second: 20986
+27 - Draw Calls in second: 21009
+28 - Draw Calls in second: 20986
+29 - Draw Calls in second: 21009
+30 - Draw Calls in second: 20986
+31 - Draw Calls in second: 21009
+32 - Draw Calls in second: 20986
+33 - Draw Calls in second: 21009
+34 - Draw Calls in second: 21008
+35 - Draw Calls in second: 20987
+36 - Draw Calls in second: 21008
+37 - Draw Calls in second: 20987
+38 - Draw Calls in second: 21009
+39 - Draw Calls in second: 20986
+40 - Draw Calls in second: 21009
+41 - Draw Calls in second: 21007
+42 - Draw Calls in second: 20987
+43 - Draw Calls in second: 21008
+44 - Draw Calls in second: 20986
+45 - Draw Calls in second: 21009
+46 - Draw Calls in second: 20986
+47 - Draw Calls in second: 21009
+48 - Draw Calls in second: 20986
+49 - Draw Calls in second: 21009
+50 - Draw Calls in second: 21008
+51 - Draw Calls in second: 20987
+52 - Draw Calls in second: 21009
+53 - Draw Calls in second: 20986
+54 - Draw Calls in second: 21009
+55 - Draw Calls in second: 20986
+56 - Draw Calls in second: 21009
+57 - Draw Calls in second: 21006
+58 - Draw Calls in second: 20989
+59 - Draw Calls in second: 21007
+60 - Draw Calls in second: 20986
+
+21024
+21009
+20988
+21010
+20987
+21010
+20988
+21008
+21009
+20988
+21009
+20986
+21009
+20986
+21009
+20986
+21009
+21008
+20987
+21009
+20986
+21009
+20986
+21009
+21007
+20986
+21009
+20986
+21009
+20986
+21009
+20986
+21009
+21008
+20987
+21008
+20987
+21009
+20986
+21009
+21007
+20987
+21008
+20986
+21009
+20986
+21009
+20986
+21009
+21008
+20987
+21009
+20986
+21009
+20986
+21009
+21006
+20989
+21007
+20986
+
+Average: 19686.859375
