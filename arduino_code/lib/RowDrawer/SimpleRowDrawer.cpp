@@ -14,16 +14,21 @@ SimpleRowDrawer::SimpleRowDrawer(MatrixTimer& timer, RowPinLayout layout, IOFunc
 : timer(timer)
 {
     // Kan misschien vervangen worden met memset.
+    // for(int i = 0; i < ROW_COUNT_PER_COLOR; i++)
+    // {
+    //     redRows[i] = 0;
+    //     greenRows[i] = 0;
+    //     blueRows[i] = 0;
+    // }
     for(int i = 0; i < ROW_COUNT_PER_COLOR; i++)
     {
-        redRows[i] = 0;
-        greenRows[i] = 0;
-        blueRows[i] = 0;
+        colorRow[i] = 0;
     }
 
     this->layout = layout;
     pinMode = function.pinModePtr;
     digitalWrite = function.digitalWritePtr;
+    setColorPins = function.setColorPins;
     clockActive = false;
     dataLoaded = false;
     column = 0;
@@ -58,9 +63,22 @@ void SimpleRowDrawer::SetRows(uint32_t* redArray, uint32_t* greenArray, uint32_t
     // Dit zal fout gaan als de size/count niet klopt van de ptr argumenten.
     for(int i = 0; i < ROW_COUNT_PER_COLOR; i++)
     {
-        redRows[i] = redArray[i];
-        greenRows[i] = greenArray[i];
-        blueRows[i] = blueArray[i];
+        // redRows[i] = redArray[i];
+        // greenRows[i] = greenArray[i];
+        // blueRows[i] = blueArray[i];
+    }
+}
+
+void SimpleRowDrawer::SetRows(uint8_t* colorBuffer)
+{
+    if(colorBuffer == nullptr)
+    {
+        return;
+    }
+
+    for(int i = 0; i < ROW_COUNT_PER_COLOR; i++)
+    {
+        colorRow[i] = colorBuffer[i];
     }
 }
 
@@ -97,6 +115,7 @@ bool SimpleRowDrawer::Draw(bool drawEnable)
         digitalWrite(layout.b2, low);
         drawingFinished = true;
         dataLoaded = false;
+        timer.SetTemp();
     }
 
     return drawingFinished;
@@ -106,12 +125,15 @@ void SimpleRowDrawer::loadData()
 {
     if(!dataLoaded)
     {
-        drawPixel(layout.r1, redRows[0]);
-        drawPixel(layout.g1, greenRows[0]);
-        drawPixel(layout.b1, blueRows[0]);
-        drawPixel(layout.r2, redRows[1]);
-        drawPixel(layout.g2, greenRows[1]);
-        drawPixel(layout.b2, blueRows[1]);
+        // drawPixel(layout.r1, redRows[0]);
+        // drawPixel(layout.g1, greenRows[0]);
+        // drawPixel(layout.b1, blueRows[0]);
+        // drawPixel(layout.r2, redRows[1]);
+        // drawPixel(layout.g2, greenRows[1]);
+        // drawPixel(layout.b2, blueRows[1]);
+        // drawPixels();
+
+        setColorPins(colorRow[column]);
 
         column++;
         dataLoaded = true;
@@ -120,11 +142,12 @@ void SimpleRowDrawer::loadData()
 
 void SimpleRowDrawer::drawPixel(uint8_t pin, uint32_t row)
 {
-    uint32_t data = row;
-    uint32_t mask = (dataMaskValue << ((rowLength - 1) - column));
-    data &= mask;
-    data = data >> ((rowLength - 1) - column);
-    digitalWrite(pin, (uint8_t)data);
+    // uint32_t data = row;
+    // uint32_t mask = (dataMaskValue << ((rowLength - 1) - column));
+    // data &= mask;
+    // data = data >> ((rowLength - 1) - column);
+    // digitalWrite(pin, (uint8_t)data);
+    digitalWrite(pin, high);
 }
 
 void SimpleRowDrawer::toggleClock()

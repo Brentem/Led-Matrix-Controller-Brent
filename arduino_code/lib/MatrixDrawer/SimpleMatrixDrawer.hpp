@@ -2,11 +2,13 @@
 
 #include <SimpleRowDrawer.hpp>
 
-#define BUFFER_COUNT 16
+// #define BUFFER_COUNT 16
+#define BUFFER_COUNT 8
+#define ROW_LENGTH 32
 
-#define LATCH 1
-#define OUTPUT_ENABLE 2
-#define STOP_SIGNALS 3
+#define LATCH 0
+#define OUTPUT_ENABLE 1
+#define STOP_SIGNALS 2
 
 class SimpleMatrixDrawer
 {
@@ -15,9 +17,10 @@ class SimpleMatrixDrawer
         MatrixTimer& timer;
         MatrixPinLayout layout;
 
-        uint32_t redBuffer[BUFFER_COUNT];
-        uint32_t greenBuffer[BUFFER_COUNT];
-        uint32_t blueBuffer[BUFFER_COUNT];
+        // uint32_t redBuffer[BUFFER_COUNT];
+        // uint32_t greenBuffer[BUFFER_COUNT];
+        // uint32_t blueBuffer[BUFFER_COUNT];
+        uint8_t colorBuffer[BUFFER_COUNT][ROW_LENGTH];
 
         bool drawEnable;
         bool signalEnable;
@@ -25,6 +28,8 @@ class SimpleMatrixDrawer
 
         uint8_t address;
         bool addressSet;
+        bool addressCapped;
+        bool signalsStopped;
 
         void(*pinMode)(uint8_t, uint8_t);
         void(*digitalWrite)(uint8_t, uint8_t);
@@ -39,4 +44,5 @@ class SimpleMatrixDrawer
         void Setup();
         void TempFunction();
         void Draw();
+        bool DrawFinished();
 };
