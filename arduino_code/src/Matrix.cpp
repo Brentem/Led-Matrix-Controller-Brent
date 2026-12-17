@@ -10,14 +10,16 @@ extern "C"
 static volatile bool _clkEnable = false;
 static volatile bool _clkActive = false;
 static volatile bool _clkSemaphore = false;
-static volatile uint8_t _latchVal = LATCH_LOAD;
 static volatile uint8_t _counter = 0;
 
 // static uint8_t colours[ADDRESS_COUNT]  = {RED, GREEN, BLUE, CYAN,
 //                                         MAGENTA, YELLOW, WHITE, BLACK};
 
-static uint8_t colours[ADDRESS_COUNT]  = {WHITE, WHITE, WHITE, WHITE,
-                                        WHITE, WHITE, WHITE, WHITE};
+// static uint8_t colours[ADDRESS_COUNT]  = {WHITE, WHITE, WHITE, WHITE,
+//                                         WHITE, WHITE, WHITE, WHITE};
+
+static uint8_t colours[ADDRESS_COUNT]  = {MAGENTA, BLACK, CYAN, BLACK,
+                                        BLACK, BLACK, BLACK, BLACK};
 
 ISR(TIMER1_COMPA_vect, ISR_BLOCK)
 {
@@ -29,9 +31,12 @@ ISR(TIMER1_COMPA_vect, ISR_BLOCK)
     }
     else
     {
-        SetLatchPins(_latchVal);
-        _latchVal >>= 1;
-        _latchVal &= LATCH_MASK;
+        uint8_t val = (_counter == 0) ? 1 : 0;
+        SetLatchPin(val);
+
+        val = (_counter == 1) ? 0 : 1;
+        SetOEPin(val);
+
         _counter++;
     }
 }
@@ -68,7 +73,6 @@ void Matrix::Setup()
     TCCR1B &= ~(1 << CS10);
 
     TCNT1 = 0;
-    // OCR1A = 80;
     OCR1A = 60; // This gives solid refresh rate where the average delta time is 16 ms.
 
     TIMSK1 = (1 << OCIE1A);
@@ -76,6 +80,8 @@ void Matrix::Setup()
     sei();
 
     // End of Interrupt activation code
+    SetLatchPin(0);
+    SetOEPin(1);
     _clkEnable = true;
 }
 
@@ -119,7 +125,6 @@ void Matrix::Update()
     if(_counter == 3)
     {
         _counter = 0;
-        _latchVal = LATCH_LOAD;
         _clkEnable = true;
         addressSet = false;
     }

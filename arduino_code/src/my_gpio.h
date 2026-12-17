@@ -6,9 +6,8 @@
 
 #define COLOR_MASK 0xFC
 #define ADDRESS_MASK 0x07
-#define LATCH_MASK 0x06
-#define LATCH_MASK_NEW 0x10
-#define OE_MASK 0x80
+#define LATCH_MASK 0x10
+#define OE_MASK 0x40
 
 #define PORTB_MASK 0x07
 
@@ -31,16 +30,21 @@ inline void ToggleClock()
     PORTH ^= 0x20;
 }
 
-inline void SetLatchPins(uint8_t val)
+// Each pin is written once with its final value, so it never glitches low.
+inline void SetLatchPin(uint8_t val)
 {
-    uint8_t lat = (val << 2) & LATCH_MASK_NEW;
-    uint8_t oe = (val << 6) & OE_MASK;
+    if (val)
+        PORTB |= LATCH_MASK;
+    else
+        PORTB &= ~LATCH_MASK;
+}
 
-    PORTB &= ~LATCH_MASK_NEW;
-    PORTB |= lat;
-
-    PORTH &= ~OE_MASK;
-    PORTH |= oe;
+inline void SetOEPin(uint8_t val)
+{
+    if (val)
+        PORTH |= OE_MASK;
+    else
+        PORTH &= ~OE_MASK;
 }
 
 #endif
