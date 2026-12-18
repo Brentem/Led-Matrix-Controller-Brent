@@ -12,14 +12,8 @@ static volatile bool _clkActive = false;
 static volatile bool _clkSemaphore = false;
 static volatile uint8_t _counter = 0;
 
-// static uint8_t colours[ADDRESS_COUNT]  = {RED, GREEN, BLUE, CYAN,
-//                                         MAGENTA, YELLOW, WHITE, BLACK};
-
-// static uint8_t colours[ADDRESS_COUNT]  = {WHITE, WHITE, WHITE, WHITE,
-//                                         WHITE, WHITE, WHITE, WHITE};
-
-static uint8_t colours[ADDRESS_COUNT]  = {MAGENTA, BLACK, CYAN, BLACK,
-                                        BLACK, BLACK, BLACK, BLACK};
+static uint8_t colours[ADDRESS_COUNT]  = {RED, GREEN, BLUE, CYAN,
+                                        MAGENTA, YELLOW, WHITE, BLACK};
 
 ISR(TIMER1_COMPA_vect, ISR_BLOCK)
 {
@@ -47,7 +41,17 @@ Matrix::Matrix()
     {
         for(int i = 0; i < ROW_LENGTH; i++)
         {
-            colorBuffer[j][i] = colours[j];
+            bool row_number_even = (j % 2) == 0;
+            bool column_number_even = (i % 2) == 0;
+
+            if(row_number_even)
+            {
+                colorBuffer[j][i] = (column_number_even) ? BLACK : colours[j];
+            }
+            else
+            {
+                colorBuffer[j][i] = (!column_number_even) ? BLACK : colours[j];
+            }
         }
     }
 
